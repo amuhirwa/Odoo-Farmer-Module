@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_farmer_list" model="ir.ui.view">
+        <field name="name">farmer.farmer.list</field>
+        <field name="model">farmer.farmer</field>
+        <field name="arch" type="xml">
+            <list string="Farmers">
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="national_id"/>
+                <field name="district"/>
+                <field name="sector"/>
+                <field name="registration_date"/>
+                <field name="field_agent_id"/>
+                <field name="farm_count" string="Farms"/>
+                <field name="order_count" string="Orders"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_farmer_form" model="ir.ui.view">
+        <field name="name">farmer.farmer.form</field>
+        <field name="model">farmer.farmer</field>
+        <field name="arch" type="xml">
+            <form string="Farmer">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_farms" type="object"
+                                class="oe_stat_button" icon="fa-leaf">
+                            <field name="farm_count" widget="statinfo" string="Farms"/>
+                        </button>
+                        <button name="action_view_orders" type="object"
+                                class="oe_stat_button" icon="fa-shopping-cart">
+                            <field name="order_count" widget="statinfo" string="Orders"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group string="Personal Information">
+                            <field name="name" placeholder="e.g. Jean Baptiste Habimana"/>
+                            <field name="phone" placeholder="+250 7XX XXX XXX"/>
+                            <field name="national_id" placeholder="e.g. 1199XXXXXXXXX"/>
+                        </group>
+                        <group string="Location &amp; Assignment">
+                            <field name="district"/>
+                            <field name="sector"/>
+                            <field name="registration_date"/>
+                            <field name="field_agent_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Farms" name="farms">
+                            <field name="farm_ids" context="{'default_farmer_id': active_id}">
+                                <list editable="bottom">
+                                    <field name="crop_type"/>
+                                    <field name="farm_size"/>
+                                    <field name="planting_season"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Orders" name="orders">
+                            <field name="order_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="order_date"/>
+                                    <field name="state"
+                                           decoration-success="state == 'paid'"
+                                           decoration-info="state == 'confirmed'"
+                                           decoration-warning="state == 'delivered'"
+                                           widget="badge"/>
+                                    <field name="total_amount"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_farmer_search" model="ir.ui.view">
+        <field name="name">farmer.farmer.search</field>
+        <field name="model">farmer.farmer</field>
+        <field name="arch" type="xml">
+            <search string="Search Farmers">
+                <field name="name" string="Farmer" filter_domain="[('name', 'ilike', self)]"/>
+                <field name="phone"/>
+                <field name="national_id"/>
+                <field name="district"/>
+                <field name="field_agent_id"/>
+                <separator/>
+                <filter string="My Farmers" name="my_farmers"
+                        domain="[('field_agent_id', '=', uid)]"/>
+                <filter string="Registered This Year" name="this_year"
+                        domain="[('registration_date', '&gt;=', (context_today() + relativedelta(day=1, month=1)).strftime('%Y-%m-%d'))]"/>
+                <group expand="0" string="Group By">
+                    <filter string="District" name="group_district"
+                            context="{'group_by': 'district'}"/>
+                    <filter string="Field Agent" name="group_agent"
+                            context="{'group_by': 'field_agent_id'}"/>
+                    <filter string="Registration Month" name="group_reg_month"
+                            context="{'group_by': 'registration_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_farmer_farmer" model="ir.actions.act_window">
+        <field name="name">Farmers</field>
+        <field name="res_model">farmer.farmer</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_farmer_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Register your first farmer
+            </p>
+            <p>
+                Add a farmer's personal info, location, and assign a field agent.
+            </p>
+        </field>
+    </record>
+
+</odoo>

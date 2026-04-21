@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_farmer_order_summary">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="farmer">
+                <t t-call="web.external_layout">
+                    <div class="page">
+
+                        <!-- Farmer header -->
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <h2>Farmer Order Summary</h2>
+                                <table class="table table-sm table-borderless" style="width: auto;">
+                                    <tr>
+                                        <td class="fw-bold pe-3">Name</td>
+                                        <td><t t-esc="farmer.name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold pe-3">Phone</td>
+                                        <td><t t-esc="farmer.phone"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold pe-3">National ID</td>
+                                        <td><t t-esc="farmer.national_id"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold pe-3">District</td>
+                                        <td><t t-esc="farmer.district"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold pe-3">Sector</td>
+                                        <td><t t-esc="farmer.sector"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold pe-3">Field Agent</td>
+                                        <td><t t-esc="farmer.field_agent_id.name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold pe-3">Registered</td>
+                                        <td><t t-esc="farmer.registration_date"/></td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="col-6 text-end">
+                                <h4 class="text-muted">
+                                    <t t-esc="farmer.order_count"/> Order(s)
+                                </h4>
+                            </div>
+                        </div>
+
+                        <!-- Orders table -->
+                        <t t-if="farmer.order_ids">
+                            <t t-foreach="farmer.order_ids" t-as="order">
+                                <div class="mb-4">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <h5 class="mb-0">
+                                            <t t-esc="order.name"/>
+                                        </h5>
+                                        <span>
+                                            Date: <strong><t t-esc="order.order_date"/></strong>
+                                            &amp;nbsp;&amp;nbsp;
+                                            Status: <strong><t t-esc="order.state.upper()"/></strong>
+                                        </span>
+                                    </div>
+
+                                    <table class="table table-sm table-bordered">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Product</th>
+                                                <th class="text-end">Qty</th>
+                                                <th class="text-end">Unit Price (RWF)</th>
+                                                <th class="text-end">Subtotal (RWF)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="order.order_line_ids" t-as="line">
+                                                <tr>
+                                                    <td><t t-esc="line.product_id.display_name"/></td>
+                                                    <td class="text-end">
+                                                        <t t-esc="'%.3f' % line.quantity"/>
+                                                    </td>
+                                                    <td class="text-end">
+                                                        <t t-esc="'{:,.2f}'.format(line.unit_price)"/>
+                                                    </td>
+                                                    <td class="text-end">
+                                                        <t t-esc="'{:,.2f}'.format(line.subtotal)"/>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr class="table-light">
+                                                <td colspan="3" class="text-end fw-bold">
+                                                    Order Total
+                                                </td>
+                                                <td class="text-end fw-bold">
+                                                    <t t-esc="'{:,.2f}'.format(order.total_amount)"/>
+                                                    RWF
+                                                </td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+
+                                    <t t-if="order.payment_ref">
+                                        <p class="text-muted small">
+                                            Payment Reference: <t t-esc="order.payment_ref"/>
+                                        </p>
+                                    </t>
+                                </div>
+                            </t>
+                        </t>
+                        <t t-else="">
+                            <p class="text-muted">No orders recorded for this farmer.</p>
+                        </t>
+
+                        <!-- Grand total across all orders -->
+                        <t t-if="farmer.order_ids">
+                            <div class="row justify-content-end mt-3">
+                                <div class="col-4">
+                                    <table class="table table-sm table-bordered">
+                                        <tr class="table-success">
+                                            <td class="fw-bold">Grand Total (RWF)</td>
+                                            <td class="text-end fw-bold">
+                                                <t t-esc="'{:,.2f}'.format(sum(farmer.order_ids.mapped('total_amount')))"/>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </t>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_farmer_root"
+              name="Farmer Management"
+              sequence="10"
+              web_icon="farmer_management,static/description/icon.png"/>
+
+    <menuitem id="menu_farmer_dashboard"
+              name="Dashboard"
+              parent="menu_farmer_root"
+              action="action_farmer_dashboard"
+              sequence="5"/>
+
+    <menuitem id="menu_farmer_farmer"
+              name="Farmers"
+              parent="menu_farmer_root"
+              action="action_farmer_farmer"
+              sequence="10"/>
+
+    <menuitem id="menu_farmer_farm"
+              name="Farms"
+              parent="menu_farmer_root"
+              action="action_farmer_farm"
+              sequence="20"/>
+
+    <menuitem id="menu_farmer_order"
+              name="Orders"
+              parent="menu_farmer_root"
+              action="action_farmer_order"
+              sequence="30"/>
+
+</odoo>

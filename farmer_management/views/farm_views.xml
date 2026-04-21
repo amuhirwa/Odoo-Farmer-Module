@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_farm_list" model="ir.ui.view">
+        <field name="name">farmer.farm.list</field>
+        <field name="model">farmer.farm</field>
+        <field name="arch" type="xml">
+            <list string="Farms">
+                <field name="farmer_id"/>
+                <field name="crop_type"/>
+                <field name="farm_size" string="Size (ha)"/>
+                <field name="planting_season"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_farm_form" model="ir.ui.view">
+        <field name="name">farmer.farm.form</field>
+        <field name="model">farmer.farm</field>
+        <field name="arch" type="xml">
+            <form string="Farm Plot">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="farmer_id"/>
+                            <field name="crop_type"/>
+                        </group>
+                        <group>
+                            <field name="farm_size" string="Farm Size (ha)"/>
+                            <field name="planting_season"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_farm_search" model="ir.ui.view">
+        <field name="name">farmer.farm.search</field>
+        <field name="model">farmer.farm</field>
+        <field name="arch" type="xml">
+            <search string="Search Farms">
+                <field name="farmer_id"/>
+                <field name="crop_type"/>
+                <separator/>
+                <filter string="Maize" name="maize" domain="[('crop_type', '=', 'maize')]"/>
+                <filter string="Beans" name="beans" domain="[('crop_type', '=', 'beans')]"/>
+                <filter string="Sorghum" name="sorghum" domain="[('crop_type', '=', 'sorghum')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Crop Type" name="group_crop"
+                            context="{'group_by': 'crop_type'}"/>
+                    <filter string="Planting Season" name="group_season"
+                            context="{'group_by': 'planting_season'}"/>
+                    <filter string="Farmer" name="group_farmer"
+                            context="{'group_by': 'farmer_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_farmer_farm" model="ir.actions.act_window">
+        <field name="name">Farms</field>
+        <field name="res_model">farmer.farm</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_farm_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Add a farm plot
+            </p>
+        </field>
+    </record>
+
+</odoo>

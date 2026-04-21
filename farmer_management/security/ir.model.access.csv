@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_farmer_farmer_user,farmer.farmer (user),model_farmer_farmer,base.group_user,1,1,1,0
+access_farmer_farmer_manager,farmer.farmer (manager),model_farmer_farmer,base.group_system,1,1,1,1
+access_farmer_farm_user,farmer.farm (user),model_farmer_farm,base.group_user,1,1,1,0
+access_farmer_farm_manager,farmer.farm (manager),model_farmer_farm,base.group_system,1,1,1,1
+access_farmer_order_user,farmer.order (user),model_farmer_order,base.group_user,1,1,1,0
+access_farmer_order_manager,farmer.order (manager),model_farmer_order,base.group_system,1,1,1,1
+access_farmer_order_line_user,farmer.order.line (user),model_farmer_order_line,base.group_user,1,1,1,0
+access_farmer_order_line_manager,farmer.order.line (manager),model_farmer_order_line,base.group_system,1,1,1,1

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="farmer_management.Dashboard">
+        <div class="o_farmer_dashboard p-4">
+
+            <div class="d-flex align-items-center mb-4">
+                <h2 class="mb-0 me-3">Farmer Management</h2>
+                <span class="text-muted">Overview</span>
+            </div>
+
+            <t t-if="state.loading">
+                <div class="text-center py-5">
+                    <i class="fa fa-spinner fa-spin fa-2x text-muted"/>
+                </div>
+            </t>
+
+            <t t-else="">
+
+                <!-- Top stat cards -->
+                <div class="row g-3 mb-4">
+
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm cursor-pointer"
+                             t-on-click="openFarmers"
+                             style="border-left: 4px solid #017E84 !important;">
+                            <div class="card-body d-flex align-items-center">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center me-3"
+                                     style="width:48px;height:48px;background:#e6f4f5;">
+                                    <i class="fa fa-users fa-lg" style="color:#017E84;"/>
+                                </div>
+                                <div>
+                                    <div class="h3 mb-0 fw-bold">
+                                        <t t-esc="state.totalFarmers"/>
+                                    </div>
+                                    <div class="text-muted small">Registered Farmers</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm cursor-pointer"
+                             t-on-click="() => this.openOrdersByStatus(false)"
+                             style="border-left: 4px solid #28a745 !important;">
+                            <div class="card-body d-flex align-items-center">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center me-3"
+                                     style="width:48px;height:48px;background:#e8f5e9;">
+                                    <i class="fa fa-shopping-cart fa-lg" style="color:#28a745;"/>
+                                </div>
+                                <div>
+                                    <div class="h3 mb-0 fw-bold">
+                                        <t t-esc="state.activeOrders"/>
+                                    </div>
+                                    <div class="text-muted small">Active Orders</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm cursor-pointer"
+                             t-on-click="() => this.openOrdersByStatus('paid')"
+                             style="border-left: 4px solid #6f42c1 !important;">
+                            <div class="card-body d-flex align-items-center">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center me-3"
+                                     style="width:48px;height:48px;background:#f0ebff;">
+                                    <i class="fa fa-check-circle fa-lg" style="color:#6f42c1;"/>
+                                </div>
+                                <div>
+                                    <div class="h3 mb-0 fw-bold">
+                                        <t t-esc="state.paidOrders"/>
+                                    </div>
+                                    <div class="text-muted small">Paid Orders</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Orders by status breakdown -->
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white fw-bold">Orders by Status</div>
+                    <div class="card-body">
+                        <div class="row g-3 text-center">
+
+                            <div class="col-6 col-md-3">
+                                <div class="card border border-secondary-subtle cursor-pointer h-100"
+                                     t-on-click="() => this.openOrdersByStatus('draft')">
+                                    <div class="card-body py-3">
+                                        <div class="h4 fw-bold text-secondary">
+                                            <t t-esc="state.draftOrders"/>
+                                        </div>
+                                        <div class="small text-muted">Draft</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-3">
+                                <div class="card border border-info-subtle cursor-pointer h-100"
+                                     t-on-click="() => this.openOrdersByStatus('confirmed')">
+                                    <div class="card-body py-3">
+                                        <div class="h4 fw-bold text-info">
+                                            <t t-esc="state.confirmedOrders"/>
+                                        </div>
+                                        <div class="small text-muted">Confirmed</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-3">
+                                <div class="card border border-warning-subtle cursor-pointer h-100"
+                                     t-on-click="() => this.openOrdersByStatus('delivered')">
+                                    <div class="card-body py-3">
+                                        <div class="h4 fw-bold text-warning">
+                                            <t t-esc="state.deliveredOrders"/>
+                                        </div>
+                                        <div class="small text-muted">Delivered</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-3">
+                                <div class="card border border-success-subtle cursor-pointer h-100"
+                                     t-on-click="() => this.openOrdersByStatus('paid')">
+                                    <div class="card-body py-3">
+                                        <div class="h4 fw-bold text-success">
+                                            <t t-esc="state.paidOrders"/>
+                                        </div>
+                                        <div class="small text-muted">Paid</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </t>
+        </div>
+    </t>
+
+</templates>
